@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>for Meyra 💗</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body style="background: linear-gradient(135deg, var(--blush), var(--peach), var(--lavpink)); min-height: 100vh;">
+  
+  <canvas id="heart-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div id="loading-screen" style="position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,var(--blush),var(--peach));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;transition:opacity 0.8s ease;">
+    <div class="spin-heart">💗</div>
+    <div class="typewriter" id="tw"></div>
+    <p style="font-size:0.8rem;color:var(--dusty);font-style:italic;opacity:0;transition:opacity 1s 0.5s;" id="loading-sub">sebentar ya… 🤫</p>
+  </div>
+
+  <img src="assets/images/deco/_yakult.png" class="deco-multiply" style="position:absolute;right:5%;top:22%;width:120px;animation:floatUpDown 2.8s ease-in-out infinite;z-index:1;">
+  
+  <img src="assets/images/deco/cherry_blossom_3d.png" class="deco-multiply" style="position:absolute;left:6%;top:18%;width:65px;animation:floatUpDown 3.2s ease-in-out infinite 0.5s;z-index:1;">
+  
+  <img src="assets/images/deco/flower_watercolor.png" class="deco-multiply" style="position:absolute;left:4%;bottom:28%;width:60px;animation:floatUpDown 3.5s ease-in-out infinite 1s;z-index:1;">
+  
+  <img src="assets/images/deco/cat_sticker.png" class="deco-img" style="position:absolute;right:2%;bottom:22%;width:85px;transform:rotate(-8deg);animation:floatUpDown 2.5s ease-in-out infinite 0.3s;z-index:1;">
+  
+  <img src="assets/images/deco/triangles_pink.png" class="deco-multiply" style="position:absolute;left:50%;top:8%;width:75px;transform:translateX(-50%);animation:floatUpDown 4s ease-in-out infinite 0.8s;z-index:1;">
+
+  <div style="position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;text-align:center;">
+    
+    <h1 style="background:linear-gradient(135deg,var(--mid),var(--deep));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.3;margin-bottom:0.5rem;font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);">
+      woiii Meyrrraaa, 💗<br>ini buatkamuuu.
+    </h1>
+
+    <div class="glass" style="max-width:360px;padding:1.5rem 1.8rem;margin-top:1.5rem;">
+      <p style="font-family:'Nunito',sans-serif;font-style:italic;color:var(--text-dark);line-height:1.8;margin:0;font-size:0.95rem;">
+        pokok nyaaa dari orang yg suka sama kamuuu 🌷
+        <br><br>
+        buka pelan-pelan nya!!!… TONG RUSUH WOI.
+      </p>
+    </div>
+
+    <p style="font-size:0.75rem;letter-spacing:0.18em;color:var(--dusty);font-style:italic;margin-top:1.2rem;">
+      ✦ from someone you might know ✦<br>
+      ✦ or might not ✦
+    </p>
+
+    <button class="btn-secret" onclick="window.location.href='home.html'" style="margin-top:2rem;">
+      pencet siniiiii 🎀
+    </button>
+
+    <img src="assets/images/deco/paperclip_bow.png" width="65" class="deco-multiply" style="margin:1.5rem auto 0;display:block;opacity:0.8;animation:floatUpDown 3s ease infinite;">
+
+    <p style="font-size:0.7rem;font-style:italic;color:var(--dusty);margin-top:2rem;letter-spacing:0.1em;">
+      ini pokok nya clue nya A. jangan tanya siapa pokoknya. 🤫
+    </p>
+
+  </div>
+
+  <div id="custom-cursor" style="position:fixed;width:20px;height:20px;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);">
+    <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 17s-7-5.5-7-9.5a4 4 0 0 1 7-2.65A4 4 0 0 1 17 7.5C17 11.5 10 17 10 17z" fill="#F9A8C9" stroke="#D4729A" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('heart-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+    let particles = [];
+    function spawnHeart() {
+      if (particles.length < 15) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20,
+          size: Math.random() * 16 + 8,
+          speed: Math.random() * 1.2 + 0.4,
+          opacity: Math.random() * 0.4 + 0.15,
+          char: ['💗','🌸','✦','💕'][Math.floor(Math.random()*4)]
+        });
+      }
+    }
+    function animateHearts() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        ctx.globalAlpha = p.opacity;
+        ctx.font = p.size + 'px serif';
+        ctx.fillText(p.char, p.x, p.y);
+        p.y += p.speed;
+        p.opacity -= 0.0015;
+        if (p.y > canvas.height || p.opacity <= 0) particles.splice(i, 1);
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateHearts);
+    }
+    setInterval(spawnHeart, 700);
+    animateHearts();
+
+    document.addEventListener('mousemove', (e) => {
+      const spark = document.createElement('div');
+      spark.textContent = ['✦','✧','·','°','﹡'][Math.floor(Math.random()*5)];
+      spark.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:14px;color:var(--rose);pointer-events:none;z-index:9998;transition:all 0.6s ease;transform:translate(-50%,-50%);`;
+      document.body.appendChild(spark);
+      setTimeout(() => {
+        spark.style.opacity='0';
+        spark.style.transform='translate(-50%,-50%) scale(2)';
+      }, 50);
+      setTimeout(() => spark.remove(), 650);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      const c = document.getElementById('custom-cursor');
+      if (c) { c.style.left = e.clientX+'px'; c.style.top = e.clientY+'px'; }
+    });
+
+    const txt = "loading something for you, Meyra… 🌸";
+    const el = document.getElementById('tw');
+    let i = 0;
+    const tw = setInterval(() => {
+      el.style.width = 'auto';
+      el.textContent += txt[i++];
+      if (i >= txt.length) {
+        clearInterval(tw);
+        document.getElementById('loading-sub').style.opacity = '1';
+      }
+    }, 65);
+    setTimeout(() => {
+      const ls = document.getElementById('loading-screen');
+      ls.style.opacity = '0';
+      setTimeout(() => ls.style.display = 'none', 800);
+    }, 2800);
+  </script>
+
+</body>
+</html>
